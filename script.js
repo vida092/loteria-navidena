@@ -60,7 +60,7 @@ btnJugar.addEventListener("click", () => {
   } else {
     // Volver al logo (cambiar casi al final)
     setTimeout(() => {
-      imgFrontal.src = "carta_logo.jpg";
+      imgFrontal.src = "back.jpeg";
       imgFrontal.alt = "Reverso de la carta";
       mostrandoFrente = false;
     }, 900);
@@ -73,13 +73,13 @@ btnNuevo.addEventListener("click", () => {
   cartasJugadas = [];
 
   // Reset a logo
-  imgFrontal.src = "carta_logo.jpg";
+  imgFrontal.src = "back.jpeg";
   imgFrontal.alt = "Reverso de la carta";
   mostrandoFrente = false;
   marco.classList.remove("volteada");
 
   // Limpiar grid
-  gridJugadas.innerHTML = "<img id='carta-img' src='carta_logo.jpg'>";
+  gridJugadas.innerHTML = "<img id='carta-img' src='back.jpeg'>";
 
   console.log("Juego nuevo iniciado ");
 });
