@@ -1,0 +1,170 @@
+body {
+  font-family: Arial, sans-serif;
+  text-align: center;
+  background: url("mantel.png") center/cover no-repeat fixed;
+  margin: 0;  
+  padding: 20px;
+  color: rgb(255, 255, 255);
+  text-shadow: 1px 1px 3px rgb(255, 110, 226);
+}
+
+h1 {
+  margin-bottom: 20px;
+}
+
+/* Layout en 2 columnas */
+.layout {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 30px;
+}
+
+/* Columna principal (carta grande + botones) */
+.col-principal {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Carta principal */
+.container {
+  width: 378px;
+  height: 567px;
+  perspective: 1000px;
+}
+
+.marco {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 1s;
+}
+
+.cara {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: 10px;
+  border: 4px solid #222;
+  overflow: hidden;
+}
+
+.cara img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.frontal {
+  transform: rotateY(180deg);
+}
+
+.marco.volteada {
+  transform: rotateY(180deg);
+}
+
+/* Botones */
+.controles {
+  margin-top: 20px;
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+}
+
+button {
+  padding: 10px 20px;
+  font-size: 18px;
+  cursor: pointer;
+  border: none;
+  border-radius: 8px;
+  color: white;
+  font-weight: bold;
+  transition: transform 0.2s, background 0.3s;
+  z-index: 1555;
+}
+
+/* Botón jugar → verde */
+#btn-jugar {
+  background: #006847; /* verde bandera */
+}
+#btn-jugar:hover {
+  background: #009e60; /* verde más brillante */
+  transform: scale(1.05);
+}
+
+/* Botón juego nuevo → rojo */
+#btn-nuevo {
+  background: #ce1126; /* rojo bandera */
+}
+#btn-nuevo:hover {
+  background: #ff2e35; /* rojo más vivo */
+  transform: scale(1.05);
+}
+
+
+/* Columna derecha (grid pequeño) */
+.col-grid {
+  max-width: 120px; /* aprox. 1/4 del ancho de carta (378/4 ≈ 95) */
+}
+
+.col-grid h2 {
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+
+/* Grid con miniaturas */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+  gap: 10px;
+}
+
+.grid img {
+  width: 100%;
+  aspect-ratio: 378/567; /* misma proporción */
+  border-radius: 4px;
+  border: 2px solid #222;
+  object-fit: cover;
+  background: white;
+}
+/* Columna derecha (grid fijo) */
+.col-grid {
+  max-width: 480px; /* más ancho para proyector */
+}
+
+  .palpitar {
+    animation: palpitar 1.2s infinite;
+    transform-origin: center;
+  }
+
+  @keyframes palpitar {
+    0%, 100% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.08);
+    }
+  }
+
+/* Título */
+.col-grid h2 {
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+
+.grid {
+  grid-template-columns: repeat(6, 1fr);
+  gap: 10px;
+}
+
+.grid img {
+  width: 100%;
+  aspect-ratio: 378/567;  /* misma proporción que la carta grande */
+  border-radius: 4px;
+  border: 2px solid #222;
+  object-fit: cover;
+  background: white;
+}

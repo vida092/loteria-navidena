@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Lotería </title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<img id="logo" src="laloteria.png" class="palpitar" style="width: 200px; height: auto; cursor: pointer;">
+  
+
+  <div class="layout">
+    <div style="display: flex; justify-content: center; align-items: center;">
+     
+    </div>
+    <!-- Columna izquierda -->
+    <div class="col-principal">
+      <div class="container">
+        <div class="marco" id="marco">
+          <div class="cara trasera">
+            <img src="back.jpeg" alt="Reverso de la carta">
+          </div>
+          <div class="cara frontal">
+            <img id="carta-img" src="back.jpeg" alt="Carta de lotería">
+          </div>
+        </div>
+      </div>
+
+      <div class="controles">
+        <button id="btn-jugar">Ver carta</button>
+        <button id="btn-nuevo">Juego nuevo</button>
+      </div>
+    </div>
+
+    <!-- Columna derecha -->
+    <div class="col-grid">
+      
+      <div id="grid-jugadas" class="grid">
+        <img id="carta-img" src="back.jpeg" alt="Carta de lotería">
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+
+</html>
